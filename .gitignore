@@ -1,0 +1,21 @@
+# Secrets and Environment Variables (CRITICAL)
+.env
+*.env
+
+# Virtual Environments (Heavy dependency folders)
+venv/
+env/
+.venv/
+
+# Python Cache Files (System generated)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS Generated Files (Mac/Windows hidden files)
+.DS_Store
+Thumbs.db
+
+# Docker Data Volumes
+pgdata/

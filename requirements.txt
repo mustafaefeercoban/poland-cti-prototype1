@@ -1,0 +1,14 @@
+# UI & Dashboard
+streamlit
+
+# Database & ORM
+SQLAlchemy
+asyncpg
+psycopg[binary]
+
+# Data Validation & API Request
+pydantic
+httpx
+
+# Environment Management
+python-dotenv

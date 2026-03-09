@@ -1,0 +1,97 @@
+services:
+  # 1. DATABASE
+  cti_postgres:
+    image: postgres:15-alpine
+    container_name: cti_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-cti_admin}
+      POSTGRES_PASSWORD: ${DB_PASS:-SuperSecret123}
+      POSTGRES_DB: ${DB_NAME:-poland_cti_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cti_admin} -d ${DB_NAME:-poland_cti_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. DATABASE INITIALIZER (Creates tables and exits)
+  init_db:
+    build: .
+    container_name: cti_init_db
+    command: python init_db.py
+    environment:
+      - DB_HOST=cti_postgres
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_NAME=${DB_NAME}
+    depends_on:
+      cti_postgres:
+        condition: service_healthy
+
+  # 3. MODULE A: COLLECTOR (Data Ingestion)
+  collector:
+    build: .
+    container_name: cti_collector
+    command: python -m collector.main
+    environment:
+      - DB_HOST=cti_postgres
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_NAME=${DB_NAME}
+    depends_on:
+      init_db:
+        condition: service_completed_successfully
+
+  # 4. MODULE B: SCORER (Scoring, AI & OSINT Engine)
+  scorer:
+    build: .
+    container_name: cti_scorer
+    command: python -m engine.scorer
+    environment:
+      - DB_HOST=cti_postgres
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_NAME=${DB_NAME}
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    depends_on:
+      init_db:
+        condition: service_completed_successfully
+
+  # 5. MODULE C: DASHBOARD (War Room UI)
+  dashboard:
+    build: .
+    container_name: cti_dashboard
+    command: python -m streamlit run dashboard/app.py --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - DB_HOST=cti_postgres
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_NAME=${DB_NAME}
+    depends_on:
+      init_db:
+        condition: service_completed_successfully
+
+  # 6. MODULE D: API (External Firewall Feed)
+  api:
+    build: .
+    container_name: cti_api
+    command: python -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=cti_postgres
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+      - DB_NAME=${DB_NAME}
+    depends_on:
+      init_db:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
