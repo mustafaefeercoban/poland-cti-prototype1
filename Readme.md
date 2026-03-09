@@ -81,8 +81,3 @@ docker compose down --remove-orphans
 
 This project is a prototype designed strictly for educational purposes, portfolio demonstration, and architectural design practice. All attack data and IP addresses are synthetically generated.
 
-
-
-Kodları GitHub'a atmadan önce `YOUR_USERNAME` yazan yeri kendi kullanıcı adınla değiştirmeyi unutma. Tüm süreci başarıyla tamamladın, staj mülakatlarında bu projeyi gururla sunabilirsin. Başka bir yardıma ihtiyacın olursa buradayım.
-
-```
