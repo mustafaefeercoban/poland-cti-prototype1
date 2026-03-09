@@ -60,7 +60,7 @@ async def fetch_threat_data():
         return pd.DataFrame(data), pd.DataFrame(map_data)
 
 # --- UI DESIGN ---
-st.title("Poland Cyber Threat Map (Mark 2)")
+st.title("Poland Cyber Threat Map - Prototype 1")
 st.markdown("Real-time threat intelligence dashboard with geospatial tracking and autonomous response.")
 
 # Fetch Data

@@ -138,7 +138,7 @@ async def process_pending_events():
         print(f"[*] Scoring Engine processed {len(pending_events)} threats. (OSINT & AI Active)")
 
 async def run_engine():
-    print("Module B: Scoring Engine (Mark 3) Started.")
+    print("Module B: Scoring Engine (Prototype 1) Started.")
     print("OSINT Enrichment and AI Analyst modules are online.\n")
     
     while True:

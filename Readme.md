@@ -1,9 +1,16 @@
-# Poland Cyber Threat Intelligence (CTI) War Room - Mark 3
+# Poland Cyber Threat Intelligence (CTI) War Room - Prototype 1
 
 ## Overview
 This project is a fully containerized, AI-augmented Cyber Threat Intelligence (CTI) platform designed to simulate a modern Security Operations Center (SOC) environment. It autonomously generates, evaluates, enriches, and visualizes simulated cyber attacks targeting critical Polish infrastructure (e.g., Energy Grids, CERT/NASK).
 
-The **Mark 3** architecture operates entirely on Docker microservices, featuring simulated OSINT data enrichment and a Generative AI SOC Analyst for autonomous Incident Response reporting.
+
+![CTI War Room Dashboard](assets/war-room.png)
+
+This project is a fully containerized, AI-augmented Cyber Threat Intelligence (CTI) platform...
+
+
+
+The **Prototype 1** architecture operates entirely on Docker microservices, featuring simulated OSINT data enrichment and a Generative AI SOC Analyst for autonomous Incident Response reporting.
 
 ## Key Architectural Features
 
@@ -32,8 +39,8 @@ As a cybersecurity project, it is critical to acknowledge the current architectu
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/YOUR_USERNAME/poland-cti-mark1.git](https://github.com/mustafaefeercoban/poland-cti-mark1.git)
-cd poland-cti-mark1
+git clone [https://github.com/mustafaefeercoban/poland-cti-prototype1.git](https://github.com/mustafaefeercoban/poland-cti-prototype1.git)
+cd poland-cti-prototype1
 
 ```
 
@@ -80,4 +87,3 @@ docker compose down --remove-orphans
 ## Disclaimer
 
 This project is a prototype designed strictly for educational purposes, portfolio demonstration, and architectural design practice. All attack data and IP addresses are synthetically generated.
-

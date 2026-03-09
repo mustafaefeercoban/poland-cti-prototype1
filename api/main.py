@@ -5,8 +5,8 @@ from core.models import ScoredIntelligence, RawEvent
 
 app = FastAPI(
     title="Poland CTI Platform API",
-    description="Mark 2 - External integration endpoint for Firewalls",
-    version="2.0"
+    description="Prototype 1 - External integration endpoint for Firewalls",
+    version="1.0"
 )
 
 @app.get("/api/v1/blocked-ips")
